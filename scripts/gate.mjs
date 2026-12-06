@@ -19,7 +19,7 @@ import { join } from 'node:path';
 const GATES_FILE = join(process.cwd(), 'docs', 'gates.md');
 const ORDER = ['G0', 'G1', 'G2', 'G3', 'G4a', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9'];
 const PHASE_OF = { G0: 'P0', G1: 'P1', G2: 'P2', G3: 'P3', G4a: 'P4', G4: 'P4', G5: 'P5', G6: 'P6', G7: 'P7', G8: 'P8', G9: 'P9' };
-const PLACEHOLDERS = [/\[À CONFIRMER\]/, /\[PREUVE À FOURNIR\]/, /\{\{[A-Z_0-9]+\}\}/, /\bTODO\b/, /lorem ipsum/i];
+const PLACEHOLDERS = [/\[À CONFIRMER[^\]]*\]/, /\[PREUVE À FOURNIR[^\]]*\]/, /\{\{[A-Z_0-9]+\}\}/, /\bTODO\b/, /lorem ipsum/i];
 
 // Livrables et contrôles par gate. minLines = lignes de contenu réel ajoutées au modèle (hors titres, commentaires, lignes vides).
 const RULES = {
