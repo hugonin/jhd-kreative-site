@@ -1,0 +1,28 @@
+---
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+interface Props {
+  title: string;
+  subtitle: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+}
+const { title, subtitle, primaryCta, secondaryCta } = Astro.props;
+---
+<section class="hero" aria-labelledby="hero-title">
+  <Container>
+    <h1 id="hero-title">{title}</h1>
+    <p class="subtitle">{subtitle}</p>
+    <div class="actions">
+      <Button href={primaryCta.href}>{primaryCta.label}</Button>
+      {secondaryCta && <Button href={secondaryCta.href} variant="secondary">{secondaryCta.label}</Button>}
+    </div>
+  </Container>
+</section>
+
+<style>
+  .hero { padding-block: var(--section-gap); }
+  .hero h1 { max-width: 20ch; }
+  .subtitle { margin-top: var(--space-3); font-size: var(--step-1); color: var(--color-text-muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+</style>

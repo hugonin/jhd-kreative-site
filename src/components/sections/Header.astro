@@ -1,0 +1,67 @@
+---
+import { site } from '../../site.config';
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => (href.replace(/\/$/, '') || '/') === current;
+---
+<header class="site-header">
+  <Container class="bar">
+    <a class="brand" href="/">{site.name}</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-principale">
+      Menu
+    </button>
+    <nav id="nav-principale" class="nav" aria-label="Navigation principale" data-open="false">
+      <ul>
+        {site.nav.map((item) => (
+          <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+      <Button href={site.primaryCta.href}>{site.primaryCta.label}</Button>
+    </nav>
+  </Container>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('nav-principale');
+  if (toggle && nav) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.dataset.open = String(open);
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header { border-bottom: var(--border-width) solid var(--color-border); background: var(--color-bg); }
+  .site-header :global(.bar) {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: var(--space-2); min-height: 4.5rem;
+  }
+  .brand { color: var(--color-text); font-weight: var(--weight-semibold); font-size: var(--step-1); text-decoration: none; }
+  .menu-toggle {
+    min-height: 2.75rem; padding: var(--space-1) var(--space-2);
+    background: transparent; color: var(--color-text);
+    border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); cursor: pointer;
+  }
+  .nav { display: none; width: 100%; padding-bottom: var(--space-3); }
+  .nav[data-open='true'] { display: grid; gap: var(--space-3); }
+  .nav ul { list-style: none; padding: 0; display: grid; gap: var(--space-1); }
+  .nav a:not(:global(.btn)) { color: var(--color-text); text-decoration: none; display: inline-block; padding-block: var(--space-1); }
+  .nav a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; }
+
+  @media (min-width: 64rem) {
+    .menu-toggle { display: none; }
+    .nav, .nav[data-open='false'] { display: flex; align-items: center; gap: var(--space-4); width: auto; padding: 0; }
+    .nav ul { display: flex; gap: var(--space-3); }
+  }
+</style>

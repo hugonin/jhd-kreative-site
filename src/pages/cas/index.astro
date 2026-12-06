@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CardGrid from '../../components/sections/CardGrid.astro';
+import Container from '../../components/ui/Container.astro';
+import { listCaseStudies } from '../../lib/content/cas';
+
+const cases = await listCaseStudies();
+---
+<BaseLayout title="Études de cas" description="Liste des études de cas.">
+  <Container><h1 class="page-title">Études de cas</h1></Container>
+  {cases.length === 0
+    ? <Container><p>Aucune étude de cas publiée pour le moment.</p></Container>
+    : <CardGrid
+        title="Toutes les études de cas"
+        items={cases.map((c) => ({
+          title: c.title,
+          text: c.summary,
+          href: `/cas/${c.slug}/`,
+          meta: c.conceptual ? `${c.sector} · étude conceptuelle` : c.sector,
+        }))}
+      />}
+</BaseLayout>
+
+<style>
+  .page-title { padding-top: var(--section-gap); }
+</style>

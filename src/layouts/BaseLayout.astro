@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import { site } from '../site.config';
+import Header from '../components/sections/Header.astro';
+import Footer from '../components/sections/Footer.astro';
+
+interface Props {
+  /** Balise title (≤ 60 caractères), issue de docs/CONTENT.md */
+  title: string;
+  /** Meta description (≤ 155 caractères), issue de docs/CONTENT.md */
+  description?: string;
+  /** Image Open Graph (chemin absolu ou URL) */
+  ogImage?: string;
+  /** Exclure la page des moteurs (ex. 404) */
+  noindex?: boolean;
+}
+
+const { title, description = site.defaultDescription, ogImage, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
+const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: Astro.site?.href,
+  email: site.contactEmail,
+};
+---
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <Header />
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: var(--space-2);
+    top: calc(-1 * var(--space-8));
+    z-index: 100;
+    padding: var(--space-1) var(--space-2);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-radius: var(--radius-sm);
+  }
+  .skip-link:focus { top: var(--space-2); }
+  main:focus { outline: none; }
+</style>

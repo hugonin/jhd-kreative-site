@@ -1,0 +1,21 @@
+---
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+interface Props { id?: string; title: string; text: string; cta: { label: string; href: string } }
+const { id, title, text, cta } = Astro.props;
+---
+<section class="cta-band" id={id} aria-labelledby={id ? `${id}-title` : undefined}>
+  <Container class="inner">
+    <div>
+      <h2 id={id ? `${id}-title` : undefined}>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <Button href={cta.href}>{cta.label}</Button>
+  </Container>
+</section>
+
+<style>
+  .cta-band { padding-block: var(--section-gap); }
+  .cta-band :global(.inner) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-6); border-top: var(--border-width) solid var(--color-border); border-bottom: var(--border-width) solid var(--color-border); }
+  p { margin-top: var(--space-2); color: var(--color-text-muted); }
+</style>

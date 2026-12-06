@@ -1,0 +1,27 @@
+// VOIE B — adaptateur Wix CMS (exemple, non compilé tant qu'il garde l'extension .example).
+// Prérequis : projet lié par `npm create @wix/new@latest -- headless link` (Astro 5 ou 7, Node ≥ 24.22.1)
+// et collection CMS « CaseStudies » créée selon docs/ARCHITECTURE.md.
+// Avec l'intégration Astro de Wix, l'authentification est gérée : on appelle le SDK directement.
+// AVANT D'UTILISER : vérifier la forme exacte des items renvoyés (champs à la racine ou sous `data`)
+// avec le MCP Wix (SearchWixSDKDocumentation « data items query ») et ajuster `toSummary`.
+import { items } from '@wix/data';
+import type { CaseStudySummary } from '../content/cas';
+
+const COLLECTION = 'CaseStudies';
+
+function toSummary(item: Record<string, any>): CaseStudySummary {
+  const d = item.data ?? item; // à figer après vérification
+  return {
+    slug: d.slug,
+    title: d.title,
+    client: d.client,
+    sector: d.sector,
+    summary: d.summary,
+    conceptual: Boolean(d.conceptual),
+  };
+}
+
+export async function listCaseStudies(): Promise<CaseStudySummary[]> {
+  const res = await items.query(COLLECTION).ascending('order').find();
+  return res.items.map(toSummary);
+}

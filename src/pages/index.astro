@@ -1,0 +1,36 @@
+---
+// Page d'accueil de démonstration du starter. Remplacée en P7 par les sections de docs/SITEMAP.md
+// et les textes de docs/CONTENT.md.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import CardGrid from '../components/sections/CardGrid.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import { site } from '../site.config';
+import { listCaseStudies } from '../lib/content/cas';
+
+const cases = await listCaseStudies();
+---
+<BaseLayout title={site.name} description={site.defaultDescription}>
+  <Hero
+    title="Titre principal à remplacer en P3"
+    subtitle="Sous-titre de démonstration du starter JHD Kreativ."
+    primaryCta={site.primaryCta}
+    secondaryCta={{ label: 'Voir les études de cas', href: '/cas/' }}
+  />
+  <CardGrid
+    eyebrow="Études de cas"
+    title="Exemples de réalisations"
+    items={cases.map((c) => ({
+      title: c.title,
+      text: c.summary,
+      href: `/cas/${c.slug}/`,
+      meta: c.conceptual ? `${c.sector} · étude conceptuelle` : c.sector,
+    }))}
+  />
+  <CtaBand
+    id="contact"
+    title="Parlons de votre projet"
+    text="Texte de démonstration."
+    cta={{ label: 'Écrire un e-mail', href: `mailto:${site.contactEmail}` }}
+  />
+</BaseLayout>

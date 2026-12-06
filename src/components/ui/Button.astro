@@ -1,0 +1,29 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  /** Libellé accessible si le texte visible ne suffit pas */
+  ariaLabel?: string;
+}
+const { href, variant = 'primary', ariaLabel } = Astro.props;
+---
+<a class:list={['btn', `btn--${variant}`]} href={href} aria-label={ariaLabel}><slot /></a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem; /* cible tactile ≥ 44 px */
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-md);
+    border: var(--border-width) solid var(--color-accent);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+  .btn--primary { background: var(--color-accent); color: var(--color-on-accent); }
+  .btn--primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); color: var(--color-on-accent); }
+  .btn--secondary { background: transparent; color: var(--color-accent); }
+  .btn--secondary:hover { background: var(--color-surface); }
+</style>

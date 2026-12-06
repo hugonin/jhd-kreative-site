@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import { site } from '../site.config';
+---
+<BaseLayout title="Mentions légales" description={`Mentions légales du site ${site.name}.`}>
+  <Container>
+    <h1 class="page-title">Mentions légales</h1>
+    <p>À compléter en P3 : éditeur, directeur de la publication, hébergeur (Hostinger ou Wix selon la voie), données personnelles, cookies.</p>
+  </Container>
+</BaseLayout>
+
+<style>
+  .page-title { padding-block: var(--section-gap) var(--space-4); }
+</style>

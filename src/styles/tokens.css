@@ -1,0 +1,80 @@
+/*
+ * Tokens du projet — générés en P5 depuis docs/DESIGN.md.
+ * Valeurs par défaut neutres pour que le starter soit utilisable et conforme AA.
+ * Règle : aucune couleur, taille, espacement ou rayon en dur ailleurs dans le projet.
+ */
+:root {
+  /* Couleurs primitives */
+  --gray-0: #ffffff;
+  --gray-50: #f6f6f4;
+  --gray-200: #dcdcd6;
+  --gray-600: #55554f;
+  --gray-900: #1b1b18;
+  --brand-600: #1f4fd1;
+  --brand-700: #173da6;
+  --green-700: #1d6b3a;
+  --red-700: #b3261e;
+
+  /* Couleurs sémantiques (utilisées par les composants) */
+  --color-bg: var(--gray-0);
+  --color-surface: var(--gray-50);
+  --color-text: var(--gray-900);
+  --color-text-muted: var(--gray-600);
+  --color-border: var(--gray-200);
+  --color-accent: var(--brand-600);
+  --color-accent-hover: var(--brand-700);
+  --color-on-accent: var(--gray-0);
+  --color-success: var(--green-700);
+  --color-error: var(--red-700);
+  --color-focus: var(--brand-600);
+
+  /* Typographie */
+  --font-heading: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --leading-tight: 1.15;
+  --leading-body: 1.6;
+
+  /* Échelle fluide 375 → 1440 px */
+  --step--1: clamp(0.833rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.19vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.12rem + 0.38vw, 1.45rem);
+  --step-2: clamp(1.44rem, 1.29rem + 0.66vw, 1.9rem);
+  --step-3: clamp(1.73rem, 1.47rem + 1.1vw, 2.5rem);
+  --step-4: clamp(2.07rem, 1.65rem + 1.8vw, 3.3rem);
+
+  /* Espacements, base 8 */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --space-12: 6rem;
+  --section-gap: clamp(var(--space-8), 6vw, var(--space-12));
+
+  /* Mise en page */
+  --container-max: 72rem;
+  --container-pad: clamp(var(--space-2), 4vw, var(--space-4));
+  --measure: 65ch;
+
+  /* Formes */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --border-width: 1px;
+  --focus-ring: 3px solid var(--color-focus);
+
+  /* Mouvement */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}
